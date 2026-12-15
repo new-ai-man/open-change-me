@@ -111,7 +111,7 @@
     "markdown": {
       "link": "#CCCCCC",
       "linkHover": "#FFFFFF",
-      "inlineCode": "#B3B3B3",
+      "inlineCode": "#FFFFFF",
       "inlineCodeBackground": "#050505",
       "blockquote": "#808080",
       "blockquoteBorder": "#242424",

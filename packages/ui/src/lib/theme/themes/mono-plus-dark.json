@@ -83,7 +83,7 @@
     "markdown": {
       "link": "#CCCCCC",
       "linkHover": "#a2bee8",
-      "inlineCode": "#a2bee8",
+      "inlineCode": "#dccdbeff",
       "inlineCodeBackground": "#050505",
       "blockquote": "#898989",
       "blockquoteBorder": "#242424",

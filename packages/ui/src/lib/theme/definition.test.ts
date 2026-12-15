@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { compactTheme, requireTheme, themeSchema, themeListSchema } from './definition';
 import { themes } from './themes';
 import { CSSVariableGenerator } from './cssGenerator';
-import { contrastRatio, withOpacity, mixColor } from './color';
+import { contrastRatio, withOpacity, mixColor, readableText } from './color';
 import { getMarkdownSyntaxVars } from '../../components/chat/markdown/markdownSyntaxVars';
 import { buildSyntaxTokenRules } from '../shiki/textMateThemeFromAppTheme';
 import { buildVSCodeThemeFromPalette } from './vscode/adapter';
@@ -335,12 +335,19 @@ describe('theme values written into CSS', () => {
 // its own: secondary text on every surface it sits on, chat markdown on the
 // canvas. A component that needs a quieter step mixes toward the muted text
 // (`oc-title-rest`) rather than fading it below this floor.
+const INLINE_CODE_CONTRAST = 6.5;
+
+const renderedInlineCodeChip = (surface: { background: string; foreground: string; subtle: string }, chip: string): string => {
+  return mixColor(surface.foreground, mixColor(surface.background, chip, 0.5, surface.background), 0.04, surface.background);
+};
+
 describe('built-in text contrast', () => {
   test('keeps every text role at 4.5:1 or more on its surfaces', () => {
     const failures: string[] = [];
     for (const theme of themes) {
       const { surface, markdown } = theme.colors;
       const canvas = surface.background;
+      const chip = markdown?.inlineCodeBackground ?? surface.subtle;
       const pairs: Array<[string, string | undefined, string]> = [
         ['foreground on canvas', surface.foreground, canvas],
         ['foreground on sidebar', surface.foreground, surface.muted],
@@ -351,6 +358,7 @@ describe('built-in text contrast', () => {
         ['link on canvas', markdown?.link, canvas],
         ['link hover on canvas', markdown?.linkHover, canvas],
         ['blockquote on canvas', markdown?.blockquote, canvas],
+        ['inline code on chip', markdown?.inlineCode, renderedInlineCodeChip(surface, chip)],
       ];
       for (const [role, color, background] of pairs) {
         if (!color) continue;
@@ -359,5 +367,32 @@ describe('built-in text contrast', () => {
       }
     }
     expect(failures).toEqual([]);
+  });
+
+  test('draws built-in inline code in the keyword hue at the 6.5 chip floor', () => {
+    const failures: string[] = [];
+    for (const theme of themes) {
+      const { surface, syntax, markdown } = theme.colors;
+      const keyword = syntax.base.keyword;
+      const chip = markdown?.inlineCodeBackground;
+      if (!keyword || !chip || !markdown?.inlineCode) continue;
+      const renderedChip = renderedInlineCodeChip(surface, chip);
+      const ratio = contrastRatio(markdown.inlineCode, renderedChip, surface.background) ?? 0;
+      if (ratio < INLINE_CODE_CONTRAST) {
+        failures.push(`${theme.metadata.id}: ${markdown.inlineCode} at ${ratio.toFixed(2)}:1`);
+      }
+      const expected = readableText(keyword, renderedChip, surface.background, INLINE_CODE_CONTRAST);
+      if (markdown.inlineCode.toLowerCase() !== expected.toLowerCase()) {
+        failures.push(`${theme.metadata.id}: ${markdown.inlineCode} instead of ${expected}`);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
+  test('keeps Monokai Classic on its official canvas', () => {
+    const theme = requireTheme(themes.find((item) => item.metadata.id === 'monokai-dark'));
+    expect(theme.colors.surface.background).toBe('#272822');
+    expect(theme.colors.syntax.base.type).toBe('#66d9ef');
+    expect(theme.colors.syntax.base.operator).toBe('#f8f8f2');
   });
 });

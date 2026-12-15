@@ -2171,8 +2171,12 @@ diffs-container {
   background-color: var(--markdown-inline-code-bg, var(--surface-subtle)) !important;
   /* The theme's inline code colour at full strength: a wash over it made the
      chip read dimmer than its prose. The default themes set it to the body
-     text colour, so there the fill alone sets code apart. */
+     text colour, so there the fill alone sets code apart. Built-in themes
+     lift their keyword hue to 6.5:1 against this rendered chip. */
   color: var(--markdown-inline-code, var(--foreground)) !important;
+  /* 12px mono at the body weight reads thin against prose; a medium weight
+     keeps the glyphs crisp without turning inline code into a second bold. */
+  font-weight: 500;
   padding: 0.1rem 0.35rem;
   border-radius: calc(0.375rem * var(--oc-corners, 1));
   word-break: normal;

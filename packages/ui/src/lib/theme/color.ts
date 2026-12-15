@@ -35,18 +35,18 @@ export function contrastRatio(foreground: string, background: string, canvas = '
   return ratio(over(fg, surface), surface);
 }
 
-export function readableText(foreground: string, background: string, canvas = '#ffffff'): string {
+export function readableText(foreground: string, background: string, canvas = '#ffffff', minimum = 4.5): string {
   const fg = parseColor(foreground), bg = parseColor(background), under = parseColor(canvas);
   if (!fg || !bg || !under) return foreground;
   const surface = over(bg, under);
-  if (ratio(over(fg, surface), surface) >= 4.5) return foreground;
+  if (ratio(over(fg, surface), surface) >= minimum) return foreground;
   const black = { r: 0, g: 0, b: 0, a: 1 }, white = { r: 255, g: 255, b: 255, a: 1 };
   const target = ratio(black, surface) >= ratio(white, surface) ? black : white;
   let low = 0, high = 1, result = target;
   for (let step = 0; step < 16; step++) {
     const amount = (low + high) / 2;
     const candidate = { r: Math.round(fg.r + (target.r - fg.r) * amount), g: Math.round(fg.g + (target.g - fg.g) * amount), b: Math.round(fg.b + (target.b - fg.b) * amount), a: 1 };
-    if (ratio(candidate, surface) >= 4.6) { result = candidate; high = amount; }
+    if (ratio(candidate, surface) >= minimum + 0.1) { result = candidate; high = amount; }
     else low = amount;
   }
   return hexColor(result);

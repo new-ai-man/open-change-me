@@ -266,7 +266,8 @@ Without the environment variable, with the native title bar, and on other platfo
   `selectionForeground` out to derive readable text from your body color.
   A selected row does not need the same bright fill as a primary button.
 - Set `markdown.inlineCode` to a distinct, readable accent and use
-  `markdown.inlineCodeBackground` for its quiet background. Leave
+  `markdown.inlineCodeBackground` for its quiet background. Built-in themes use
+  their keyword hue here, lifted to 6.5:1 against the rendered chip when needed. Leave
   `markdown.bold` out: bold then uses the body text color and stands out
   through weight. Retired heading-color
   fields do not affect the theme.

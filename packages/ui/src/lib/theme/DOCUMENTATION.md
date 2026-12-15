@@ -182,6 +182,23 @@ Body and secondary text retain the official contrasts rather than the softened
 text targets used by adapted palettes. These exceptions are authored in the
 built-in definition; the shared theme resolver and VS Code adaptation are unchanged.
 
+Monokai keeps the classic palette: canvas `#272822`, text `#f8f8f2`, sidebar
+`#1e1f1c`, elevated panels the line highlight `#3e3d32`, borders `#414339`, and
+focus `#99947c`. Syntax roles follow the official theme rather than a retint:
+keyword and tag `#f92672`, string `#e6db74`, function `#a6e22e`, number and
+constant `#ae81ff`, type and library `#66d9ef`, parameter `#fd971f`, operator
+and punctuation `#f8f8f2`. Comments use the current VS Code `#88846f` rather
+than the dimmer classic `#75715e`, so they stay readable on the canvas. Body
+text keeps the palette's official 13.9:1 rather than the shared target.
+
+Built-in inline code uses each palette's keyword hue, moved toward black or
+white only when it falls under 6.5:1 against its rendered chip. The chip is
+painted at half strength over the canvas with a faint foreground wash, so the
+floor is checked against that rendered colour rather than the authored one; at
+the 12px code size a 4.5:1 floor reads washed out. It is not a separate
+decorative green role; the chip background and monospace face carry the
+distinction, and the colour matches the syntax keyword a reader already sees.
+
 Aurora is the candidate for the next default pair, drawn from the night and day
 watercolours on openchamber.dev: an emerald accent (`#063e2a` in light), poppy strings
 and parameters, and per-role code colours named after the pictures. Its body
