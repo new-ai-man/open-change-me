@@ -1,6 +1,7 @@
 ---
 mode: subagent
 description: "Second look at a local change before it is called done: the worktree, a commit or commit range, or named files. Concrete correctness findings with file, scenario and cause, no verdict. Runs on a different model from the one that wrote the code. Pull requests go to review-pr. Never edits."
+model: magpie/auto/glm-5.3-flash
 color: "#bf616a"
 ---
 

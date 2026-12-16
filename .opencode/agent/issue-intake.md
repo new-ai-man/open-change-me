@@ -1,7 +1,7 @@
 ---
 mode: primary
 hidden: true
-model: opencode-go/deepseek-v4.1-flash
+model: magpie/auto/deepseek-v4.1-flash
 color: "#c4920a"
 permissions:
   - { action: "*", resource: "*", effect: deny }
