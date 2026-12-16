@@ -21,34 +21,34 @@
       "background": "#272822",
       "foreground": "#f8f8f2",
       "muted": "#1e1f1c",
-      "mutedForeground": "#a8a89e",
-      "elevated": "#3e3d32",
-      "subtle": "#33342c"
+      "mutedForeground": "#90908a",
+      "elevated": "#1e1f1c",
+      "subtle": "#34352f"
     },
     "interactive": {
-      "border": "#41433980",
-      "selection": "#75715e66",
+      "border": "#414339",
+      "selection": "#878b9180",
       "borderHover": "#75715e",
       "borderFocus": "#99947c",
       "focus": "#99947c",
       "focusRing": "#99947c",
       "cursor": "#f8f8f0",
-      "hover": "#ffffff0e",
-      "active": "#ffffff12"
+      "hover": "#3e3d32",
+      "active": "#414339"
     },
     "status": {
-      "error": "#fb669b",
-      "errorBackground": "#f9267229",
-      "errorBorder": "#f9267273",
-      "warning": "#fd971f",
-      "warningBackground": "#fd971f29",
-      "warningBorder": "#fd971f73",
+      "error": "#f44747",
+      "errorBackground": "#90274a70",
+      "errorBorder": "#f92672",
+      "warning": "#e2e22e",
+      "warningBackground": "#84852866",
+      "warningBorder": "#e2e22e",
       "success": "#a6e22e",
-      "successBackground": "#a6e22e29",
-      "successBorder": "#a6e22e73",
+      "successBackground": "#4b661680",
+      "successBorder": "#a6e22e",
       "info": "#66d9ef",
-      "infoBackground": "#66d9ef29",
-      "infoBorder": "#66d9ef73"
+      "infoBackground": "#54619066",
+      "infoBorder": "#66d9ef"
     },
     "syntax": {
       "base": {
@@ -70,17 +70,17 @@
         "stringEscape": "#ae81ff",
         "keywordImport": "#f92672",
         "tag": "#f92672",
-        "regex": "#f8f8f2"
+        "regex": "#e6db74"
       },
       "highlights": {
         "diffAdded": "#a6e22e",
         "diffAddedBackground": "#4b661680",
-        "diffRemoved": "#fb71a2",
+        "diffRemoved": "#f92672",
         "diffRemovedBackground": "#90274a70",
         "diffModified": "#e6db74",
         "diffModifiedBackground": "#75715e40",
-        "lineNumber": "#a8a89e",
-        "lineNumberActive": "#f8f8f2"
+        "lineNumber": "#90908a",
+        "lineNumberActive": "#c2c2bf"
       }
     },
     "pr": {
@@ -89,30 +89,30 @@
     },
     "chat": {
       "background": "#272822",
-      "userMessageBackground": "#292530",
-      "divider": "#41433980"
+      "userMessageBackground": "#3e3d32",
+      "divider": "#414339"
     },
     "markdown": {
-      "link": "#ae81ff",
-      "linkHover": "#c1a1ff",
-      "inlineCode": "#fda5c4",
-      "inlineCodeBackground": "#33342c",
-      "blockquote": "#a8a89e",
+      "link": "#e6db74",
+      "linkHover": "#f8f8f2",
+      "inlineCode": "#fd971f",
+      "inlineCodeBackground": "#1e1f1c",
+      "blockquote": "#90908a",
       "blockquoteBorder": "#414339",
-      "listMarker": "#ae81ff99",
-      "italic": "#f8f8f2",
+      "listMarker": "#a6e22e",
+      "italic": "#66d9ef",
       "hr": "#414339"
     },
     "tools": {
-      "border": "#41433980",
-      "icon": "#a8a89e",
+      "border": "#414339",
+      "icon": "#90908a",
       "title": "#f8f8f2",
-      "description": "#a8a89e",
+      "description": "#90908a",
       "edit": {
         "addedBackground": "#4b661680",
         "removedBackground": "#90274a70",
         "modifiedBackground": "#75715e40",
-        "lineNumber": "#a8a89e"
+        "lineNumber": "#90908a"
       }
     }
   }

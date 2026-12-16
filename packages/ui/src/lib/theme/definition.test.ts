@@ -369,19 +369,24 @@ describe('built-in text contrast', () => {
     expect(failures).toEqual([]);
   });
 
-  test('draws built-in inline code in the keyword hue at the 6.5 chip floor', () => {
+  // Monokai's official markup colour for inline code is orange, not the
+  // keyword pink the generated themes derive.
+  const OFFICIAL_INLINE_CODE = new Map([['monokai-dark', { color: '#fd971f', minimum: 6.0 }]]);
+
+  test('draws built-in inline code at the 6.5 chip floor, or an official colour', () => {
     const failures: string[] = [];
     for (const theme of themes) {
       const { surface, syntax, markdown } = theme.colors;
       const keyword = syntax.base.keyword;
       const chip = markdown?.inlineCodeBackground;
       if (!keyword || !chip || !markdown?.inlineCode) continue;
+      const official = OFFICIAL_INLINE_CODE.get(theme.metadata.id);
       const renderedChip = renderedInlineCodeChip(surface, chip);
       const ratio = contrastRatio(markdown.inlineCode, renderedChip, surface.background) ?? 0;
-      if (ratio < INLINE_CODE_CONTRAST) {
+      if (ratio < (official?.minimum ?? INLINE_CODE_CONTRAST)) {
         failures.push(`${theme.metadata.id}: ${markdown.inlineCode} at ${ratio.toFixed(2)}:1`);
       }
-      const expected = readableText(keyword, renderedChip, surface.background, INLINE_CODE_CONTRAST);
+      const expected = official?.color ?? readableText(keyword, renderedChip, surface.background, INLINE_CODE_CONTRAST);
       if (markdown.inlineCode.toLowerCase() !== expected.toLowerCase()) {
         failures.push(`${theme.metadata.id}: ${markdown.inlineCode} instead of ${expected}`);
       }
@@ -389,10 +394,50 @@ describe('built-in text contrast', () => {
     expect(failures).toEqual([]);
   });
 
-  test('keeps Monokai Classic on its official canvas', () => {
+  test('keeps Monokai Classic on its official palette', () => {
     const theme = requireTheme(themes.find((item) => item.metadata.id === 'monokai-dark'));
-    expect(theme.colors.surface.background).toBe('#272822');
-    expect(theme.colors.syntax.base.type).toBe('#66d9ef');
-    expect(theme.colors.syntax.base.operator).toBe('#f8f8f2');
+    expect({
+      background: theme.colors.surface.background,
+      foreground: theme.colors.surface.foreground,
+      muted: theme.colors.surface.muted,
+      comment: theme.colors.syntax.base.comment,
+      keyword: theme.colors.syntax.base.keyword,
+      string: theme.colors.syntax.base.string,
+      number: theme.colors.syntax.base.number,
+      function: theme.colors.syntax.base.function,
+      type: theme.colors.syntax.base.type,
+      parameter: theme.colors.syntax.tokens?.parameter,
+      inlineCode: theme.colors.markdown?.inlineCode,
+      link: theme.colors.markdown?.link,
+      listMarker: theme.colors.markdown?.listMarker,
+      selection: theme.colors.interactive.selection,
+      border: theme.colors.interactive.border,
+      focus: theme.colors.interactive.focus,
+      error: theme.colors.status.error,
+      warning: theme.colors.status.warning,
+      success: theme.colors.status.success,
+      info: theme.colors.status.info,
+    }).toEqual({
+      background: '#272822',
+      foreground: '#f8f8f2',
+      muted: '#1e1f1c',
+      comment: '#88846f',
+      keyword: '#f92672',
+      string: '#e6db74',
+      number: '#ae81ff',
+      function: '#a6e22e',
+      type: '#66d9ef',
+      parameter: '#fd971f',
+      inlineCode: '#fd971f',
+      link: '#e6db74',
+      listMarker: '#a6e22e',
+      selection: '#878b9180',
+      border: '#414339',
+      focus: '#99947c',
+      error: '#f44747',
+      warning: '#e2e22e',
+      success: '#a6e22e',
+      info: '#66d9ef',
+    });
   });
 });
