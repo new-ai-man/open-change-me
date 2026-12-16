@@ -31,6 +31,14 @@ Every fix and feature goes through these steps, in order. What counts as proof, 
 4. **Second look.** The `review-changes` agent on the diff (`.opencode/agent/review-changes.md`), or a reviewer on another model where your tool has no such agent; one-line and text-only edits go without. Answer findings per `openchamber-change-discipline` (*Answering Review Findings*).
 5. **Hand off.** The working tree for the person you work with, or a pull request (*Pull Request Handoff*).
 
+## Tooling Precedence
+
+OpenChamber's built-in tools are product surfaces, not convenience wrappers: they carry session attribution, permissions, and the state the user sees. Use the built-in when it owns the job; fall back only when it is absent in this runtime, turned off, denied to the agent, or the job is low-level runtime or performance proof. Availability is part of the rule: VS Code and remote OpenCode sessions do not get these tools, and a setting that is off is the user's choice. Say why when you fall back.
+
+Read `openchamber-tools` before choosing. The short version: the in-app Browser panel before external Chrome; project Actions before a shell dev server; `openchamber_terminal` before `pty_*`; the `openchamber` control tool before ad-hoc session or worktree commands; `openchamber_knowledge` and `openchamber_memory` before repo notes; `openchamber_schedule` before cron; `openchamber_secret` before asking in chat; `openchamber_render` before a wall of text. Scripted verification that needs CDP keeps its documented route, and Chrome launches with `--disable-features=MacAppCodeSignClone` (`scripts/perf/cdp.mjs` does).
+
+The exception is OpenChamber itself. When the app under change is the app you are working from, do not let it host the work: run the dev server from a separate terminal and preview it in a separate browser. Its Actions and Browser panel are for previewing other projects; using them here restarts or breaks the surface carrying the session.
+
 ## Runtime Boundaries
 
 - `packages/ui`: shared React UI, state, sync, and runtime contracts.
@@ -52,7 +60,6 @@ Shared contracts must define intentional behavior for every applicable runtime: 
 - Do not run git write commands or GitHub commands unless the user explicitly asks. Read-only git commands such as `status`, `diff`, and `ls-files` may run for review and checks.
 - Do not add dependencies unless explicitly requested.
 - Never add or log secrets, bearer tokens, pairing credentials, or sensitive user data.
-- Launch Google Chrome for automation with `--disable-features=MacAppCodeSignClone` (`scripts/perf/cdp.mjs` does). Without it each launch on macOS copies the 1.4 GB app into `$TMPDIR`, and a killed browser leaves the copy.
 - Preserve unrelated worktree changes.
 - Several agent sessions often work in the same checkout at once. Never `git stash` to compare against a clean tree or to test something: a stash takes every session's uncommitted work, and a session writing to a stashed file meanwhile makes the pop fail. Compare in a detached worktree instead (`git worktree add --detach /tmp/<name> HEAD`, then `bun install --frozen-lockfile` in it, a few seconds from Bun's cache). Do not symlink this checkout's `node_modules` into it: the workspace links inside (`packages/*/node_modules/@openchamber/*`) resolve back to this checkout, so tests there quietly mix both trees' code, and the source resolver refuses the foreign files.
 - `changelog/` is read-only, and a fix, feature, or merged PR lands without a changelog line. Release notes are written only when the maintainer asks to update the changelog, through the `update-changelog` skill.

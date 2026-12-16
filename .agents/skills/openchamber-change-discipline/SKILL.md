@@ -102,11 +102,13 @@ Pick the scenarios before counting them. First run the plain path a user takes, 
 
 ## Where to run it
 
-Run the scenario in the runtime that executes the changed code. Every route below starts its own instance on free ports, beside the user's own app and dev servers.
+Run the scenario in the runtime that executes the changed code. Tool choice follows `openchamber-tools`; this table only names the runtime. When the project has a dev Action, start it through `openchamber_actions` when that tool is available: it is the command the user saved, and their own run is reused rather than duplicated. Otherwise use the route below. Routes that start a server use free ports beside the user's own app and dev servers.
+
+The exception is this repository, OpenChamber itself. The app you are working from is the product under change, so it must not host the work: start the dev server from a separate terminal and preview it in a separate browser. Its Actions and Browser panel are for previewing other projects; using them here restarts or breaks the surface carrying the session.
 
 | Change lives in | Run it with |
 |---|---|
-| Shared UI or server (also what desktop and VS Code render) | `OPENCHAMBER_HMR_UI_PORT=<port> OPENCHAMBER_HMR_API_PORT=<port> bun run dev`, then the browser panel at `http://localhost:<ui-port>` |
+| Shared UI or server (also what desktop and VS Code render) | The project's dev Action (through `openchamber_actions`), or `OPENCHAMBER_HMR_UI_PORT=<port> OPENCHAMBER_HMR_API_PORT=<port> bun run dev` when it has none; then open `http://localhost:<ui-port>` in the in-app Browser panel (`openchamber_web`), not a separate Chrome |
 | Mobile web | The same server at `/mobile.html`, the panel at the mobile viewport |
 | Electron main, preload, native windows | `electron:dev` with a debugging port, driven over CDP (`desktop-shell`, *Validation*) |
 | The in-app browser panel and its agent actions | `electron:dev`, then the actions through that instance's control route (`packages/web/server/lib/browser-control/DOCUMENTATION.md`) |

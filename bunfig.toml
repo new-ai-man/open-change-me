@@ -1,3 +1,8 @@
+# Use the official npm registry: npmmirror lacks some platform packages
+# (e.g. piper-phonemize-darwin-arm64@1.6.1), which makes install fail.
+[install]
+registry = "https://registry.npmjs.org"
+
 # Runs from the repository root load the UI test preload too, as
 # packages/ui/bunfig.toml does for runs from the package.
 [test]

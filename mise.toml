@@ -1,0 +1,6 @@
+[tools]
+bun = "1.4.5"
+
+[env]
+# Keep dev's OpenChamber settings/chats separate from the installed app.
+OPENCHAMBER_DATA_DIR = "{{env.HOME}}/.config/openchamber-dev"
